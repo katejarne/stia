@@ -1,0 +1,415 @@
+[
+  {
+    "code": "t001",
+    "id": "1",
+    "title": "valence_mean",
+    "description": "Mean valence rating across all participants, representing the pleasantness of the emotional response evoked by the image, measured using the Self-Assessment Manikin (SAM). The original scale appears to be reversed, with higher values indicating greater unpleasantness.",
+    "url": "https://nikolaholodkov.github.io/stia/t001/"
+  },
+  {
+    "code": "t002",
+    "id": "2",
+    "title": "valence_mean_normalised",
+    "description": "Normalised mean valence rating across all participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t002/"
+  },
+  {
+    "code": "t003",
+    "id": "3",
+    "title": "valence_sd",
+    "description": "Standard deviation of valence ratings across all participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t003/"
+  },
+  {
+    "code": "t004",
+    "id": "4",
+    "title": "valence_n",
+    "description": "Number of participants who rated the valence of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t004/"
+  },
+  {
+    "code": "t005",
+    "id": "5",
+    "title": "valence_mean_m",
+    "description": "Mean valence rating among male participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t005/"
+  },
+  {
+    "code": "t006",
+    "id": "6",
+    "title": "valence_sd_m",
+    "description": "Standard deviation of valence ratings among male participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t006/"
+  },
+  {
+    "code": "t007",
+    "id": "7",
+    "title": "valence_n_m",
+    "description": "Number of male participants who rated the valence of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t007/"
+  },
+  {
+    "code": "t008",
+    "id": "8",
+    "title": "valence_mean_f",
+    "description": "Mean valence rating among female participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t008/"
+  },
+  {
+    "code": "t009",
+    "id": "9",
+    "title": "valence_sd_f",
+    "description": "Standard deviation of valence ratings among female participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t009/"
+  },
+  {
+    "code": "t010",
+    "id": "10",
+    "title": "valence_n_f",
+    "description": "Number of female participants who rated the valence of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t010/"
+  },
+  {
+    "code": "t011",
+    "id": "11",
+    "title": "arousal_mean",
+    "description": "Mean arousal rating across all participants, representing the intensity of the emotional response evoked by the image, ranging from calmness to excitement, measured using the Self-Assessment Manikin (SAM).",
+    "url": "https://nikolaholodkov.github.io/stia/t011/"
+  },
+  {
+    "code": "t012",
+    "id": "12",
+    "title": "arousal_mean_normalised",
+    "description": "Normalised mean arousal rating across all participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t012/"
+  },
+  {
+    "code": "t013",
+    "id": "13",
+    "title": "arousal_sd",
+    "description": "Standard deviation of arousal ratings across all participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t013/"
+  },
+  {
+    "code": "t014",
+    "id": "14",
+    "title": "arousal_n",
+    "description": "Number of participants who rated the arousal of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t014/"
+  },
+  {
+    "code": "t015",
+    "id": "15",
+    "title": "arousal_mean_m",
+    "description": "Mean arousal rating among male participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t015/"
+  },
+  {
+    "code": "t016",
+    "id": "16",
+    "title": "arousal_sd_m",
+    "description": "Standard deviation of arousal ratings among male participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t016/"
+  },
+  {
+    "code": "t017",
+    "id": "17",
+    "title": "arousal_n_m",
+    "description": "Number of male participants who rated the arousal of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t017/"
+  },
+  {
+    "code": "t018",
+    "id": "18",
+    "title": "arousal_mean_f",
+    "description": "Mean arousal rating among female participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t018/"
+  },
+  {
+    "code": "t019",
+    "id": "19",
+    "title": "arousal_sd_f",
+    "description": "Standard deviation of arousal ratings among female participants.",
+    "url": "https://nikolaholodkov.github.io/stia/t019/"
+  },
+  {
+    "code": "t020",
+    "id": "20",
+    "title": "arousal_n_f",
+    "description": "Number of female participants who rated the arousal of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t020/"
+  },
+  {
+    "code": "t021",
+    "id": "21",
+    "title": "internal_norm",
+    "description": "Perceived moral acceptability of the image, ranging from 0 (absolutely unacceptable) to 100 (totally acceptable).",
+    "url": "https://nikolaholodkov.github.io/stia/t021/"
+  },
+  {
+    "code": "t022",
+    "id": "22",
+    "title": "internal_norm_sd",
+    "description": "Standard deviation of moral acceptability ratings.",
+    "url": "https://nikolaholodkov.github.io/stia/t022/"
+  },
+  {
+    "code": "t023",
+    "id": "23",
+    "title": "external_norm",
+    "description": "Perceived legal acceptability of the image, ranging from 0 (absolutely unacceptable) to 100 (totally acceptable).",
+    "url": "https://nikolaholodkov.github.io/stia/t023/"
+  },
+  {
+    "code": "t024",
+    "id": "24",
+    "title": "external_norm_sd",
+    "description": "Standard deviation of legal acceptability ratings.",
+    "url": "https://nikolaholodkov.github.io/stia/t024/"
+  },
+  {
+    "code": "t025",
+    "id": "25",
+    "title": "dominance",
+    "description": "Degree of perceived control experienced by the viewer in response to the image, measured using the Self-Assessment Manikin (SAM).",
+    "url": "https://nikolaholodkov.github.io/stia/t025/"
+  },
+  {
+    "code": "t026",
+    "id": "26",
+    "title": "happiness",
+    "description": "Degree to which the image evokes happiness.",
+    "url": "https://nikolaholodkov.github.io/stia/t026/"
+  },
+  {
+    "code": "t027",
+    "id": "27",
+    "title": "surprise",
+    "description": "Degree to which the image evokes surprise.",
+    "url": "https://nikolaholodkov.github.io/stia/t027/"
+  },
+  {
+    "code": "t028",
+    "id": "28",
+    "title": "awe",
+    "description": "Degree to which the image evokes awe.",
+    "url": "https://nikolaholodkov.github.io/stia/t028/"
+  },
+  {
+    "code": "t029",
+    "id": "29",
+    "title": "excitement",
+    "description": "Degree to which the image evokes excitement.",
+    "url": "https://nikolaholodkov.github.io/stia/t029/"
+  },
+  {
+    "code": "t030",
+    "id": "30",
+    "title": "amusement",
+    "description": "Degree to which the image evokes amusement.",
+    "url": "https://nikolaholodkov.github.io/stia/t030/"
+  },
+  {
+    "code": "t031",
+    "id": "31",
+    "title": "contentment",
+    "description": "Degree to which the image evokes contentment.",
+    "url": "https://nikolaholodkov.github.io/stia/t031/"
+  },
+  {
+    "code": "t032",
+    "id": "32",
+    "title": "sadness",
+    "description": "Degree to which the image evokes sadness.",
+    "url": "https://nikolaholodkov.github.io/stia/t032/"
+  },
+  {
+    "code": "t033",
+    "id": "33",
+    "title": "anger",
+    "description": "Degree to which the image evokes anger.",
+    "url": "https://nikolaholodkov.github.io/stia/t033/"
+  },
+  {
+    "code": "t034",
+    "id": "34",
+    "title": "fear",
+    "description": "Degree to which the image evokes fear.",
+    "url": "https://nikolaholodkov.github.io/stia/t034/"
+  },
+  {
+    "code": "t035",
+    "id": "35",
+    "title": "disgust",
+    "description": "Degree to which the image evokes disgust.",
+    "url": "https://nikolaholodkov.github.io/stia/t035/"
+  },
+  {
+    "code": "t036",
+    "id": "36",
+    "title": "familiar",
+    "description": "Degree of perceived familiarity with the image content.",
+    "url": "https://nikolaholodkov.github.io/stia/t036/"
+  },
+  {
+    "code": "t037",
+    "id": "37",
+    "title": "aesthetic",
+    "description": "Degree of perceived aesthetic appeal of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t037/"
+  },
+  {
+    "code": "t038",
+    "id": "38",
+    "title": "unusual",
+    "description": "Degree of perceived unusualness of the image content.",
+    "url": "https://nikolaholodkov.github.io/stia/t038/"
+  },
+  {
+    "code": "t039",
+    "id": "39",
+    "title": "dynamic",
+    "description": "Degree of perceived movement or action conveyed by the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t039/"
+  },
+  {
+    "code": "t040",
+    "id": "40",
+    "title": "informative",
+    "description": "Degree to which the image conveys information.",
+    "url": "https://nikolaholodkov.github.io/stia/t040/"
+  },
+  {
+    "code": "t041",
+    "id": "41",
+    "title": "natural_objects",
+    "description": "Perceived naturalness of the combination of objects depicted in the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t041/"
+  },
+  {
+    "code": "t042",
+    "id": "42",
+    "title": "colourful",
+    "description": "Degree of perceived colourfulness of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t042/"
+  },
+  {
+    "code": "t043",
+    "id": "43",
+    "title": "colour_combo_natural",
+    "description": "Perceived naturalness of the colour combination in the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t043/"
+  },
+  {
+    "code": "t044",
+    "id": "44",
+    "title": "sharp",
+    "description": "Degree of perceived image sharpness and clarity of focus.",
+    "url": "https://nikolaholodkov.github.io/stia/t044/"
+  },
+  {
+    "code": "t045",
+    "id": "45",
+    "title": "high_quality",
+    "description": "Perceived technical quality of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t045/"
+  },
+  {
+    "code": "t046",
+    "id": "46",
+    "title": "having_focused_object",
+    "description": "Presence of a clearly identifiable object of focus in the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t046/"
+  },
+  {
+    "code": "t047",
+    "id": "47",
+    "title": "single_focused",
+    "description": "Presence of a single object of focus in the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t047/"
+  },
+  {
+    "code": "t048",
+    "id": "48",
+    "title": "centred",
+    "description": "Degree to which the main object is positioned at the centre of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t048/"
+  },
+  {
+    "code": "t049",
+    "id": "49",
+    "title": "symmetrical",
+    "description": "Degree of perceived symmetry in the image composition.",
+    "url": "https://nikolaholodkov.github.io/stia/t049/"
+  },
+  {
+    "code": "t050",
+    "id": "50",
+    "title": "close_up_shot",
+    "description": "Whether the image depicts a close-up view of the subject.",
+    "url": "https://nikolaholodkov.github.io/stia/t050/"
+  },
+  {
+    "code": "t051",
+    "id": "51",
+    "title": "photorealistic",
+    "description": "Degree of perceived visual realism of the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t051/"
+  },
+  {
+    "code": "t052",
+    "id": "52",
+    "title": "attractive_person",
+    "description": "Presence of a person perceived as attractive. Missing if no person is depicted.",
+    "url": "https://nikolaholodkov.github.io/stia/t052/"
+  },
+  {
+    "code": "t053",
+    "id": "53",
+    "title": "posing",
+    "description": "Whether the people depicted in the image are posing for the camera. Missing if no person is depicted.",
+    "url": "https://nikolaholodkov.github.io/stia/t053/"
+  },
+  {
+    "code": "t054",
+    "id": "54",
+    "title": "eye_contact",
+    "description": "Whether a person depicted in the image is looking directly at the viewer. Missing if no person is depicted.",
+    "url": "https://nikolaholodkov.github.io/stia/t054/"
+  },
+  {
+    "code": "t055",
+    "id": "55",
+    "title": "positive_expression",
+    "description": "Presence of a positive facial expression in a person depicted in the image. Missing if no person is depicted.",
+    "url": "https://nikolaholodkov.github.io/stia/t055/"
+  },
+  {
+    "code": "t056",
+    "id": "56",
+    "title": "note",
+    "description": "Additional notes or comments associated with the image.",
+    "url": "https://nikolaholodkov.github.io/stia/t056/"
+  },
+  {
+    "code": "t057",
+    "id": "57",
+    "title": "question",
+    "description": "N/A",
+    "url": "https://nikolaholodkov.github.io/stia/t057/"
+  },
+  {
+    "code": "t058",
+    "id": "58",
+    "title": "answer_options",
+    "description": "N/A",
+    "url": "https://nikolaholodkov.github.io/stia/t058/"
+  },
+  {
+    "code": "t059",
+    "id": "59",
+    "title": "correct_answer",
+    "description": "N/A",
+    "url": "https://nikolaholodkov.github.io/stia/t059/"
+  }
+]
