@@ -1,0 +1,81 @@
+{% extends "explorer/base.html" %}
+{% block title %}Images · Emotion image explorer{% endblock %}
+{% block content %}
+<h1>Images</h1>
+
+<form class="filters" method="get">
+  <label>Dataset
+    <select name="dataset" onchange="this.form.category.value=''; this.form.submit()">
+      <option value="">All</option>
+      {% for d in datasets %}
+      <option value="{{ d.id }}" {% if f.dataset == d.id|stringformat:"s" %}selected{% endif %}>{{ d.dataset_name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Category
+    <select name="category">
+      <option value="">All</option>
+      {% for c in categories %}
+      <option value="{{ c }}" {% if f.category == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Search
+    <input type="search" name="q" value="{{ f.q }}" placeholder="id, title, category">
+  </label>
+  <fieldset>
+    <legend>Valence (0–1)</legend>
+    <input type="number" name="vmin" value="{{ f.vmin }}" min="0" max="1" step="0.05" placeholder="min">
+    <input type="number" name="vmax" value="{{ f.vmax }}" min="0" max="1" step="0.05" placeholder="max">
+  </fieldset>
+  <fieldset>
+    <legend>Arousal (0–1)</legend>
+    <input type="number" name="amin" value="{{ f.amin }}" min="0" max="1" step="0.05" placeholder="min">
+    <input type="number" name="amax" value="{{ f.amax }}" min="0" max="1" step="0.05" placeholder="max">
+  </fieldset>
+  <label>Sort
+    <select name="sort">
+      <option value="id" {% if f.sort == "id" or not f.sort %}selected{% endif %}>Dataset order</option>
+      <option value="-valence" {% if f.sort == "-valence" %}selected{% endif %}>Most positive</option>
+      <option value="valence" {% if f.sort == "valence" %}selected{% endif %}>Most negative</option>
+      <option value="-arousal" {% if f.sort == "-arousal" %}selected{% endif %}>Most arousing</option>
+      <option value="arousal" {% if f.sort == "arousal" %}selected{% endif %}>Calmest</option>
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" name="has_file" value="1" {% if f.has_file == "1" %}checked{% endif %}> Only with image file</label>
+  <button type="submit">Apply</button>
+  <a href="{% url 'explorer:image_list' %}">Reset</a>
+</form>
+
+<p class="muted">{{ page.paginator.count }} images · valence/arousal shown normalised to 0–1 (higher = more positive / more aroused)</p>
+
+<div class="grid">
+  {% for img in page %}
+  <a class="tile" href="{% url 'explorer:image_detail' img.id %}">
+    {% if img.file_path %}
+      <img src="{% url 'explorer:image_thumb' img.id %}" alt="{{ img.label }}" loading="lazy">
+    {% else %}
+      <div class="nofile">no file<br><small>{{ img.image_source }}</small></div>
+    {% endif %}
+    <div class="tile-meta">
+      <strong>{{ img.label }}</strong>
+      <span class="muted">{{ img.dataset.dataset_name }}{% if img.image_category %} · {{ img.image_category }}{% endif %}</span>
+      <span class="va">
+        {% if img.valence is not None %}<span title="valence (normalised)">V {{ img.valence|floatformat:2 }}</span>{% endif %}
+        {% if img.arousal is not None %}<span title="arousal (normalised)">A {{ img.arousal|floatformat:2 }}</span>{% endif %}
+      </span>
+    </div>
+  </a>
+  {% empty %}
+  <p>No images match these filters.</p>
+  {% endfor %}
+</div>
+
+{% if page.paginator.num_pages > 1 %}
+<nav class="pager">
+  {% if page.has_previous %}<a href="?{{ querystring }}&page={{ page.previous_page_number }}">← Previous</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?{{ querystring }}&page={{ page.next_page_number }}">Next →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

@@ -105,6 +105,12 @@ def load_dataset(con: sqlite3.Connection, parsed: ParsedDataset) -> None:
             )
             if normalised is not None and reversed_scale:
                 normalised = 1 - normalised
+            # An SD only stretches with the scale; it does not shift and has no direction.
+            std_normalised = (
+                m.std / (hi - lo)
+                if None not in (m.std, lo, hi) and hi != lo
+                else None
+            )
             insert(con, "measurement", {
                 "study_image_id": study_image_id,
                 "study_measurement_type_id": smt_ids[m.original_name],
@@ -112,6 +118,7 @@ def load_dataset(con: sqlite3.Connection, parsed: ParsedDataset) -> None:
                 "mean": m.mean,
                 "mean_normalised": normalised,
                 "std": m.std,
+                "std_normalised": std_normalised,
                 "n": m.n,
                 "note": m.note,
             })

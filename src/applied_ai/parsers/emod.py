@@ -104,11 +104,14 @@ DATASET = {
     "LabelMe object polygons tagged with emotion, and image-level valence/arousal/"
     "dominance, emotion and attribute scores. Fan et al., 'Emotional Attention: A Study "
     "of Image Sentiment and Visual Attention', CVPR 2018.",
-    "dataset_link": None,
-    "paper_doi": None,
+    # Fan, Shen, Jiang, Koenig, Xu, Kankanhalli & Zhao (2018), CVPR, pp. 7521-7531.
+    # Images zip: https://ncript.comp.nus.edu.sg/site/nus-files/emotionattention/CVPR2018/EMOdImages1019.zip
+    "dataset_link": "https://github.com/Fanshaojing/emotionalattention",
+    "paper_doi": "10.1109/CVPR.2018.00785",
     "access_date": "2026-12-09",
     "version": "1019",
-    "licence": None,
+    "licence": "Not stated by the authors (no licence file). The 321 IAPS images are "
+    "excluded and governed by the IAPS terms of use.",
     "n_images": N_IMAGES,
     "rating_categories": "valence, arousal, dominance; 10 emotions; 20 image attributes",
     "emotion_description": "object-level emotion: negative / neutral / positive",

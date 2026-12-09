@@ -68,13 +68,16 @@ DATASET = {
     "dataset_name": "EEmo-Bench",
     "dataset_description": "Benchmark of image-evoked emotion for multimodal LLMs: 1960 "
     "images (6 categories) with valence/arousal/dominance ratings, the 3 most-voted "
-    "emotions with vote counts, and 4421 questions (yes/no, multiple choice, open-ended) "
-    "with reference answers.",
-    "dataset_link": None,
-    "paper_doi": None,
+    "emotions with vote counts, and question-answer pairs (yes/no, multiple choice, "
+    "open-ended). This is the single-image part (4421 items); the full benchmark has "
+    "6773 QA pairs including an image-pair part (Workerred/EEmo-Bench_pair), not loaded.",
+    # Gao, Jia, Zeng, Sun, Zhang, Zhou, Zhai & Min (2025), ACM Multimedia (MM '25),
+    # pp. 7064-7073. Preprint arXiv:2504.16405. Code: https://github.com/workerred/EEmo-Bench
+    "dataset_link": "https://huggingface.co/datasets/Workerred/EEmo-Bench_single",
+    "paper_doi": "10.1145/3746027.3755777",
     "access_date": "2026-12-09",
-    "version": "28single_29",
-    "licence": None,
+    "version": "single-image release (file EEmo-Bench_28single_29)",
+    "licence": "Not stated by the authors (no licence file in the repository).",
     "n_images": N_IMAGES,
     "rating_categories": "valence, arousal, dominance; top-3 emotion votes",
     "emotion_description": "7 emotions: joy, surprise, neutral, fear, disgust, sadness, anger",

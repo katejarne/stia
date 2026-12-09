@@ -1,0 +1,29 @@
+{% extends "explorer/base.html" %}
+{% block content %}
+<h1>Datasets</h1>
+<p class="lead">
+  {{ totals.images }} dataset images ({{ totals.unique }} distinct pictures),
+  {{ totals.measurements }} measurements, {{ totals.fixations }} eye fixations.
+</p>
+
+<div class="cards">
+  {% for d in datasets %}
+  <article class="card">
+    <h2><a href="{% url 'explorer:image_list' %}?dataset={{ d.id }}">{{ d.dataset_name }}</a></h2>
+    <p class="muted">
+      {{ d.n_loaded }} images{% if d.n_with_file != d.n_loaded %} ({{ d.n_with_file }} with file){% endif %}
+      {% if d.version %}· version {{ d.version }}{% endif %}
+    </p>
+    <p>{{ d.dataset_description }}</p>
+    <dl>
+      {% if d.rating_categories %}<dt>Ratings</dt><dd>{{ d.rating_categories }}</dd>{% endif %}
+      {% if d.paper_doi %}<dt>Paper</dt><dd><a href="https://doi.org/{{ d.paper_doi }}" target="_blank" rel="noopener">doi:{{ d.paper_doi }}</a></dd>{% endif %}
+      {% if d.dataset_link %}<dt>Source</dt><dd><a href="{{ d.dataset_link }}" target="_blank" rel="noopener">{{ d.dataset_link|truncatechars:60 }}</a></dd>{% endif %}
+      {% if d.licence %}<dt>Licence</dt><dd>{{ d.licence }}</dd>{% endif %}
+      {% if d.access_date %}<dt>Accessed</dt><dd>{{ d.access_date }}</dd>{% endif %}
+    </dl>
+    <a class="button" href="{% url 'explorer:image_list' %}?dataset={{ d.id }}">Browse images →</a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

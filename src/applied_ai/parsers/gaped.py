@@ -58,7 +58,8 @@ DATASET = {
     "dataset_description": "Geneva Affective PicturE Database: 730 pictures focusing on "
     "valence and normative significance (spiders, snakes, human concerns, "
     "animal mistreatment, neutral, positive).",
-    "dataset_link": "https://www.unige.ch/cisa/research/materials-and-online-research/research-material/",
+    # Dan-Glauser & Scherer (2011), Behavior Research Methods 43(2), 468-477.
+    "dataset_link": "https://www.unige.ch/cisa/research/materials-and-online-research/research-material",
     "paper_doi": "10.3758/s13428-011-0064-1",
     "access_date": "2026-12-09",
     "version": None,

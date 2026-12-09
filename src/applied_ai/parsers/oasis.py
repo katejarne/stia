@@ -67,6 +67,8 @@ DATASET = {
     "dataset_description": "Open Affective Standardized Image Set: 900 colour images "
     "(animals, objects, people, scenes) rated online for valence and arousal by "
     "822 US participants (MTurk).",
+    # Kurdi, Lozano & Banaji (2017), Behavior Research Methods 49(2), 457-470
+    # (online 2016). Ratings data and R code also on OSF: https://osf.io/6pnd7
     "dataset_link": "http://www.benedekkurdi.com/#oasis",
     "paper_doi": "10.3758/s13428-016-0715-3",
     "access_date": "2026-12-09",

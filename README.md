@@ -37,6 +37,8 @@ Plus `eye_tracking_data` and `image_object_location` (EMOd), `image_emotion_vote
 - **Compare datasets with `measurement.mean_normalised`, not `mean`.** `mean` is the raw value
   on each dataset's own scale (GAPED 0–100, OASIS 1–7, EEmo-Bench 1–9, EMOd 0–1).
   `mean_normalised` is rescaled to 0–1 with higher = more positive / more aroused everywhere.
+  Likewise `std_normalised` (= std / scale range) compares rater disagreement; only GAPED
+  and OASIS provide SDs.
 - **EMOd valence and arousal are reversed in the source** (higher = more negative / calmer);
   `mean_normalised` corrects this. See `parsers/emod.py`.
 - **EMOd fixations:** the source swaps x and y; the database stores x = horizontal, y = vertical.

@@ -108,6 +108,8 @@ CREATE TABLE measurement (
     mean                      REAL,
     mean_normalised           REAL,         -- mean rescaled to [0, 1] using scale_min/scale_max
     std                       REAL,
+    std_normalised            REAL,         -- std / (scale_max - scale_min): same units as mean_normalised.
+                                            -- Not flipped for reversed scales (spread has no direction).
     n                         INTEGER,
     note                      TEXT,
     UNIQUE (study_image_id, study_measurement_type_id, population_sex)
