@@ -135,7 +135,7 @@ Open <http://127.0.0.1:8000/> and stop the server with `Ctrl+C`. The explorer ha
 **Content warning:** some images are violent or disturbing. By default, images with a
 normalised valence below **0.25** are blurred (about 14% of all images). Click one to reveal it.
 The *Blur distressing images* control in the top bar changes the threshold or turns blurring
-off, and the setting is remembered by your browser. Valence is only a proxy: some images
+off, and your browser remembers the setting. Valence is only a proxy: some images
 may still upset you (e.g. spiders or snakes for phobic viewers).
 
 The explorer opens the database **read-only**: it cannot modify your data. Thumbnails are

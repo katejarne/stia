@@ -13,7 +13,12 @@
   <section class="viewer">
     <div class="stage" style="aspect-ratio: {{ width }} / {{ height }}">
       {% if img.file_path %}
-        <img src="{% url 'explorer:image_file' img.id %}" alt="{{ img.label }}">
+        <div class="full sensitive{% if blur %} blurred{% endif %}"
+             data-valence="{{ valence|default_if_none:''|stringformat:'s' }}">
+          <img src="{% url 'explorer:image_file' img.id %}" alt="{{ img.label }}">
+          <span class="cw">Possibly distressing image<br>
+            <small>valence {{ valence|floatformat:2 }} · click to show</small></span>
+        </div>
       {% else %}
         <div class="nofile big">Image file not distributed<br><small>{{ img.unique_image.note }}</small></div>
       {% endif %}

@@ -24,6 +24,15 @@ from .models import Dataset, EyeTrackingData, Measurement, StudyImage
 
 THUMB_SIZE = 320
 PAGE_SIZE = 60
+
+# Content-warning blur: an image is blurred when its normalised valence is below this
+# threshold. Users can change it in the top bar (stored in their browser); this is the default.
+BLUR_DEFAULTS = {"valence": 0.25}
+
+
+def should_blur(valence: float | None) -> bool:
+    """Server-side default, so images are blurred even before/without JavaScript."""
+    return valence is not None and valence < BLUR_DEFAULTS["valence"]
 SORTS = {
     "id": "id",
     "valence": "valence",
@@ -95,6 +104,8 @@ def image_list(request):
     images = images.order_by(SORTS[sort], "id")
 
     page = Paginator(images, PAGE_SIZE).get_page(g.get("page"))
+    for img in page:
+        img.blur = should_blur(img.valence)
     categories = (
         StudyImage.objects.filter(dataset_id=int(dataset_id)) if dataset_id.isdigit() else StudyImage.objects
     ).exclude(image_category=None).values_list("image_category", flat=True).distinct().order_by("image_category")
@@ -123,6 +134,10 @@ def image_detail(request, pk: int):
     for m in measurements:
         cat = m.study_measurement_type.measurement_type.category_type
         by_category[cat.category if cat else "other"].append(m)
+    # Normalised valence (higher = more positive) drives the content-warning blur.
+    valence = next((m.mean_normalised for m in measurements
+                    if m.study_measurement_type.measurement_type.name == "valence"
+                    and m.population_sex == "all"), None)
 
     objects = list(img.object_locations.select_related("object_name", "emotion_type", "identifier_person"))
     fixations = list(img.fixations.select_related("study_subject").order_by("study_subject_id", "look_order"))
@@ -142,6 +157,8 @@ def image_detail(request, pk: int):
 
     return render(request, "explorer/image_detail.html", {
         "img": img,
+        "valence": valence,
+        "blur": should_blur(valence),
         "measurements_by_category": dict(by_category),
         "votes": img.emotion_votes.select_related("emotion_category"),
         "questions": img.questions.select_related("question__question_type").order_by("id"),
