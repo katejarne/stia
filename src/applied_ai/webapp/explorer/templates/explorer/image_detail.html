@@ -1,0 +1,157 @@
+{% extends "explorer/base.html" %}
+{% block title %}{{ img.label }} · {{ img.dataset.dataset_name }}{% endblock %}
+{% block content %}
+<nav class="crumbs">
+  <a href="{% url 'explorer:image_list' %}?dataset={{ img.dataset_id }}">{{ img.dataset.dataset_name }}</a> /
+  {{ img.label }}
+  <span class="spacer"></span>
+  {% if prev_img %}<a href="{% url 'explorer:image_detail' prev_img.id %}">← {{ prev_img.label }}</a>{% endif %}
+  {% if next_img %}<a href="{% url 'explorer:image_detail' next_img.id %}">{{ next_img.label }} →</a>{% endif %}
+</nav>
+
+<div class="detail">
+  <section class="viewer">
+    <div class="stage" style="aspect-ratio: {{ width }} / {{ height }}">
+      {% if file_status == "ok" %}
+        <div class="full sensitive{% if blur %} blurred{% endif %}"
+             data-valence="{{ valence|default_if_none:''|stringformat:'s' }}">
+          <img src="{% url 'explorer:image_file' img.id %}" alt="{{ img.label }}">
+          <span class="cw">Possibly distressing image<br>
+            <small>valence {{ valence|floatformat:2 }} · click to show</small></span>
+        </div>
+      {% elif file_status == "missing" %}
+        <div class="nofile big">Image not downloaded on this computer<br>
+          <small>expected at <code>data/{{ img.file_path }}</code>; see "Download the data" in the README</small></div>
+      {% else %}
+        <div class="nofile big">Image file not distributed<br><small>{{ img.unique_image.note }}</small></div>
+      {% endif %}
+      {% if objects or fixations %}
+      <svg viewBox="0 0 {{ width }} {{ height }}" preserveAspectRatio="none">
+        <g class="layer-objects">
+          {% for o in objects %}
+          <polygon points="{{ o.svg_points }}" class="obj emo-{{ o.emotion_type.emotion|default:'none' }}{% if o.focus %} focus{% endif %}">
+            <title>{{ o.object_name.object }} ({{ o.emotion_type.emotion|default:"?" }}{% if o.focus %}, focus{% endif %})</title>
+          </polygon>
+          {% endfor %}
+        </g>
+        <g class="layer-scanpaths">
+          {% for pts in scanpath_points %}<polyline points="{{ pts }}"/>{% endfor %}
+        </g>
+        <g class="layer-fixations">
+          {% for f in fixations %}
+          <circle cx="{{ f.x|floatformat:0 }}" cy="{{ f.y|floatformat:0 }}" r="9">
+            <title>{{ f.study_subject.name }} #{{ f.look_order }} · {{ f.duration_ms|floatformat:0 }} ms</title>
+          </circle>
+          {% endfor %}
+        </g>
+      </svg>
+      {% endif %}
+    </div>
+    {% if objects or fixations %}
+    <div class="toggles">
+      {% if objects %}<label><input type="checkbox" data-layer="layer-objects" checked> Objects ({{ objects|length }})</label>{% endif %}
+      {% if fixations %}
+      <label><input type="checkbox" data-layer="layer-fixations" checked> Fixations ({{ fixations|length }}, {{ n_subjects }} viewers)</label>
+      <label><input type="checkbox" data-layer="layer-scanpaths"> Scanpaths</label>
+      {% endif %}
+      {% if objects %}
+      <span class="legend"><i class="sw emo-negative"></i>negative <i class="sw emo-neutral"></i>neutral <i class="sw emo-positive"></i>positive · thick outline = focus</span>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="info">
+    <h1>{{ img.label }}</h1>
+    <dl class="meta">
+      <dt>Dataset</dt><dd>{{ img.dataset.dataset_name }} · id {{ img.original_id }}</dd>
+      {% if img.image_category %}<dt>Category</dt><dd>{{ img.image_category }}</dd>{% endif %}
+      {% if img.image_source %}<dt>Source</dt><dd>{{ img.image_source }}</dd>{% endif %}
+      <dt>Size</dt><dd>{{ width }} × {{ height }}{% if img.unique_image.format %} · {{ img.unique_image.format }}{% endif %}</dd>
+      {% if img.file_path %}<dt>File</dt><dd><code>data/{{ img.file_path }}</code></dd>{% endif %}
+      {% if img.unique_image.image_hash %}<dt>SHA-256</dt><dd><code title="{{ img.unique_image.image_hash }}">{{ img.unique_image.image_hash|truncatechars:20 }}</code></dd>{% endif %}
+    </dl>
+
+    {% if siblings %}
+    <div class="notice">
+      The same picture (identical file) also appears as:
+      {% for s in siblings %}<a href="{% url 'explorer:image_detail' s.id %}">{{ s.dataset.dataset_name }} {{ s.label }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if votes %}
+    <h2>Top emotions (votes)</h2>
+    <ul class="votes">
+      {% for v in votes %}<li><span>{{ v.emotion_category.name }}</span> <strong>{{ v.n_votes }}</strong></li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% for category, ms in measurements_by_category.items %}
+    <h2>{{ category|capfirst }}</h2>
+    <table class="measures">
+      <thead><tr><th>Measure</th><th>Group</th><th class="num">Raw</th><th class="num">SD</th><th class="num">n</th><th>Normalised (0–1)</th></tr></thead>
+      <tbody>
+      {% for m in ms %}
+        {% with smt=m.study_measurement_type %}
+        <tr>
+          <td title="{{ smt.original_description|default:'' }}&#10;scale {{ smt.scale_min|floatformat:'-2' }}–{{ smt.scale_max|floatformat:'-2' }}, {{ smt.scale_direction|default:'' }}">{{ smt.measurement_type.name }}</td>
+          <td>{{ m.population_sex }}</td>
+          <td class="num">{{ m.mean|floatformat:2 }}</td>
+          <td class="num">{{ m.std|floatformat:2|default:"–" }}</td>
+          <td class="num">{{ m.n|default:"–" }}</td>
+          <td>{% if m.mean_normalised is not None %}<span class="bar"><span style="width: {% widthratio m.mean_normalised 1 100 %}%"></span></span> {{ m.mean_normalised|floatformat:2 }}{% endif %}</td>
+        </tr>
+        {% endwith %}
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endfor %}
+  </section>
+</div>
+
+{% if questions %}
+<section>
+  <h2>Benchmark questions ({{ questions|length }})</h2>
+  {% for q in questions %}
+  <article class="question">
+    <p class="muted">#{{ q.original_id }} · {{ q.question.question_type.name }}{% if q.perceptual_dimension %} · {{ q.perceptual_dimension }}{% endif %}{% if q.question_concern %} · {{ q.question_concern }}{% endif %}{% if q.describing_dimension %} · {{ q.describing_dimension }}{% endif %}</p>
+    <p class="qtext">{{ q.question.question }}</p>
+    {% if q.question.question_type.name == "What/How" %}<p class="warn">Source issue: What/How question texts are copies of the yes/no question; trust the options and dimension.</p>{% endif %}
+    {% if q.option_items %}
+      <ul class="options">{% for letter, text, ok in q.option_items %}<li class="{% if ok %}correct{% endif %}"><b>{{ letter }}</b> {{ text }}{% if ok %} ✓{% endif %}</li>{% endfor %}</ul>
+    {% else %}
+      <blockquote>{{ q.correct_answer }}</blockquote>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if objects %}
+<section>
+  <h2>Annotated objects ({{ objects|length }})</h2>
+  <table class="measures">
+    <thead><tr><th>Object</th><th>Emotion</th><th>Focus</th><th>Tags</th><th>Annotator</th><th class="num">Points</th></tr></thead>
+    <tbody>
+    {% for o in objects %}
+      <tr><td>{{ o.object_name.object }}</td><td><i class="sw emo-{{ o.emotion_type.emotion|default:'none' }}"></i> {{ o.emotion_type.emotion|default:"–" }}</td>
+          <td>{{ o.focus|yesno:"yes,no,–" }}</td><td>{{ o.tags|join:", "|default:"–" }}</td>
+          <td>{{ o.identifier_person.name|default:"–" }}</td><td class="num">{{ o.n_points }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<script>
+  document.querySelectorAll('.toggles input[data-layer]').forEach(function (box) {
+    var apply = function () {
+      document.querySelectorAll('.' + box.dataset.layer).forEach(function (g) {
+        g.style.display = box.checked ? '' : 'none';
+      });
+    };
+    box.addEventListener('change', apply);
+    apply();
+  });
+</script>
+{% endblock %}

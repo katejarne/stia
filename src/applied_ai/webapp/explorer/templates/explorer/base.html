@@ -1,0 +1,70 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Emotion image explorer{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'explorer/style.css' %}?v={{ static_version }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'explorer:home' %}">Emotion image explorer</a>
+    <nav>
+      <a href="{% url 'explorer:home' %}">Datasets</a>
+      <a href="{% url 'explorer:image_list' %}">Images</a>
+    </nav>
+    <div class="blur-control">
+      <label title="Blur images that may be distressing. Click a blurred image to reveal it."><input type="checkbox" id="blur-enabled" checked> Blur distressing images</label>
+      <label title="Normalised valence: 0 = very negative, 1 = very positive. Available for every image.">valence &lt;
+        <input type="range" id="blur-valence" min="0" max="0.6" step="0.05" value="{{ blur_defaults.valence|stringformat:"s" }}">
+        <output id="blur-valence-value">{{ blur_defaults.valence|floatformat:2 }}</output></label>
+    </div>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <script>
+  /* Content-warning blur. Elements marked .sensitive carry data-valence (normalised
+     0-1, higher = more positive). The server already blurs with the default
+     threshold; this script applies the user's own setting, kept in localStorage. */
+  (function () {
+    var DEFAULTS = { enabled: true, valence: {{ blur_defaults.valence|stringformat:"s" }} };
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem('blur-v3') || '{}'); } catch (e) {}
+    var cfg = Object.assign({}, DEFAULTS, saved);
+    var box = document.getElementById('blur-enabled');
+    var slider = document.getElementById('blur-valence');
+    var out = document.getElementById('blur-valence-value');
+
+    function apply() {
+      out.textContent = Number(cfg.valence).toFixed(2);
+      slider.disabled = !cfg.enabled;
+      document.querySelectorAll('.sensitive').forEach(function (el) {
+        var v = parseFloat(el.dataset.valence);
+        var hide = cfg.enabled && !el.classList.contains('revealed') && !isNaN(v) && v < cfg.valence;
+        el.classList.toggle('blurred', hide);
+      });
+    }
+    function save() {
+      try { localStorage.setItem('blur-v3', JSON.stringify(cfg)); } catch (e) {}
+      apply();
+    }
+
+    box.checked = cfg.enabled;
+    slider.value = cfg.valence;
+    box.addEventListener('change', function () { cfg.enabled = box.checked; save(); });
+    slider.addEventListener('input', function () { cfg.valence = parseFloat(slider.value); save(); });
+
+    // First click on a blurred image reveals it instead of following the link.
+    document.addEventListener('click', function (ev) {
+      var el = ev.target.closest('.sensitive.blurred');
+      if (!el) return;
+      ev.preventDefault();
+      el.classList.add('revealed');
+      el.classList.remove('blurred');
+    }, true);
+    apply();
+  })();
+  </script>
+</body>
+</html>
