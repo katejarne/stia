@@ -141,6 +141,11 @@ may still upset you (e.g. spiders or snakes for phobic viewers).
 The explorer opens the database **read-only**: it cannot modify your data. Thumbnails are
 cached in `data/.thumbs/` (safe to delete).
 
+**Database only, no images?** The explorer also works with just `data/emotion_images.db`
+(e.g. a copy shared privately within the team). All ratings, votes, questions, objects and
+fixations are browsable; pictures that are not on your computer show an
+"image not downloaded" placeholder, with the path where the file is expected.
+
 ---
 
 ## Data sources and provenance

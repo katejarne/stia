@@ -52,14 +52,16 @@
 <div class="grid">
   {% for img in page %}
   <a class="tile" href="{% url 'explorer:image_detail' img.id %}">
-    {% if img.file_path %}
+    {% if img.file_status == "ok" %}
       <div class="thumb sensitive{% if img.blur %} blurred{% endif %}"
            data-valence="{{ img.valence|default_if_none:''|stringformat:'s' }}">
         <img src="{% url 'explorer:image_thumb' img.id %}" alt="{{ img.label }}" loading="lazy">
         <span class="cw">Possibly distressing<br><small>click to show</small></span>
       </div>
+    {% elif img.file_status == "missing" %}
+      <div class="nofile">image not downloaded<br><small>data/{{ img.file_path|truncatechars:28 }}</small></div>
     {% else %}
-      <div class="nofile">no file<br><small>{{ img.image_source }}</small></div>
+      <div class="nofile">not distributed<br><small>{{ img.image_source }}</small></div>
     {% endif %}
     <div class="tile-meta">
       <strong>{{ img.label }}</strong>

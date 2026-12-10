@@ -12,6 +12,7 @@ from __future__ import annotations
 import os
 import threading
 from collections import defaultdict
+from pathlib import Path
 
 from django.conf import settings
 from django.core.paginator import Paginator
@@ -106,6 +107,7 @@ def image_list(request):
     page = Paginator(images, PAGE_SIZE).get_page(g.get("page"))
     for img in page:
         img.blur = should_blur(img.valence)
+        img.file_status = file_status(img)
     categories = (
         StudyImage.objects.filter(dataset_id=int(dataset_id)) if dataset_id.isdigit() else StudyImage.objects
     ).exclude(image_category=None).values_list("image_category", flat=True).distinct().order_by("image_category")
@@ -159,6 +161,7 @@ def image_detail(request, pk: int):
         "img": img,
         "valence": valence,
         "blur": should_blur(valence),
+        "file_status": file_status(img),
         "measurements_by_category": dict(by_category),
         "votes": img.emotion_votes.select_related("emotion_category"),
         "questions": img.questions.select_related("question__question_type").order_by("id"),
@@ -174,14 +177,32 @@ def image_detail(request, pk: int):
     })
 
 
-def _image_path(img: StudyImage):
-    """Absolute path of an image file, refusing anything outside data/."""
+def local_file(img: StudyImage) -> Path | None:
+    """The image's file on this computer, or None.
+
+    None when the dataset does not distribute the file (no file_path, e.g. EMOd's IAPS
+    images) or when it simply has not been downloaded: the explorer works with the
+    database alone and shows placeholders instead of pictures. Paths outside data/
+    are refused.
+    """
     if not img.file_path:
-        raise Http404("This image is not distributed with its dataset.")
+        return None
     data_dir = settings.DATA_DIR.resolve()
     path = (data_dir / img.file_path).resolve()
-    if not path.is_relative_to(data_dir) or not path.is_file():
-        raise Http404("Image file not found.")
+    return path if path.is_relative_to(data_dir) and path.is_file() else None
+
+
+def file_status(img: StudyImage) -> str:
+    """'ok', 'missing' (not downloaded here) or 'not_distributed' (by the dataset)."""
+    if not img.file_path:
+        return "not_distributed"
+    return "ok" if local_file(img) else "missing"
+
+
+def _image_path(img: StudyImage) -> Path:
+    path = local_file(img)
+    if path is None:
+        raise Http404("Image file not available on this computer.")
     return path
 
 
