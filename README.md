@@ -86,7 +86,7 @@ data/
     └── resolutions.cvs                   team-made size table, used as a cross-check
 ```
 
-Team copy: *add the link to the team's shared folder here.* (The local zips are named like
+* (The local zips are named like
 `GAPED-20261209T101234Z-1-001.zip`, which is how Google Drive exports folders.)
 
 The parsers check file names, columns and image counts, and stop with an explicit
