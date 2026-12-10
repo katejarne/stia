@@ -149,7 +149,7 @@ def parse(data_dir: Path) -> ParsedDataset:
     files = _extract_images(root)
     if set(files) != set(per_image) or len(files) != N_IMAGES:
         raise ValueError("EEmo-Bench: images in parquet differ from images in JSON")
-    with (root / "resolutions.cvs").open(newline="") as f:
+    with (root / "resolutions.csv").open(newline="") as f:
         team_sizes = {r["filename"]: (int(r["width"]), int(r["height"])) for r in csv.DictReader(f)}
 
     by_image: dict[str, list[dict]] = {}
